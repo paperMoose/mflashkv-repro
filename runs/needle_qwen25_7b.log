@@ -1,0 +1,23 @@
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 3293.41it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (311981 > 131072). Running this sequence through the model will result in indexing errors
+[0] 271s gold=3336625 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=n 1-A@8=Y 2-M@8=n 2-A@8=n
+[1] 237s gold=1019173 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[2] 234s gold=8465677 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=n 2-M@8=n 2-A@8=n
+[3] 231s gold=9265385 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[4] 239s gold=1447897 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=n 2-A@8=Y
+[5] 248s gold=9449618 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[6] 251s gold=9532894 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[7] 256s gold=4742960 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[8] 338s gold=6468431 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=n 2-A@8=Y
+[9] 382s gold=5608933 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[10] 444s gold=9296092 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[11] 447s gold=2188881 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[12] 556s gold=4708749 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=n
+[13] 530s gold=4383761 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=n 2-A@8=n
+[14] 446s gold=4670403 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=n
+[15] 370s gold=8729852 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=n 2-M@8=Y 2-A@8=Y
+[16] 402s gold=2100935 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[17] 384s gold=6918529 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=n 2-A@8=Y
+[18] 415s gold=7577111 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=Y 2-M@8=Y 2-A@8=Y
+[19] 424s gold=8048294 dense=Y true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y true@8=Y 1-A@8=n 2-M@8=Y 2-A@8=Y
+accuracy {"dense": 1.0, "true@128": 1.0, "1-A@128": 1.0, "2-M@128": 1.0, "2-A@128": 1.0, "true@32": 1.0, "1-A@32": 1.0, "2-M@32": 1.0, "2-A@32": 1.0, "true@8": 0.95, "1-A@8": 0.85, "2-M@8": 0.7, "2-A@8": 0.75}

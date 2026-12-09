@@ -1,0 +1,38 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 4436.46it/s]
+mlx-community/Qwen3-8B-bf16 code: 32768 tokens, 36 layers
+prefill 92s
+L 2 true:omit=0.000/mass=0.563 1-A:omit=0.501/mass=0.539 2-M:omit=0.669/mass=0.520 2-A:omit=0.896/mass=0.418 prev:omit=0.612/mass=0.548 rand:omit=0.938/mass=0.413
+L 3 true:omit=0.000/mass=0.688 1-A:omit=0.338/mass=0.630 2-M:omit=0.465/mass=0.589 2-A:omit=0.552/mass=0.560 prev:omit=0.433/mass=0.667 rand:omit=0.939/mass=0.296
+L 4 true:omit=0.000/mass=0.821 1-A:omit=0.256/mass=0.818 2-M:omit=0.280/mass=0.813 2-A:omit=0.335/mass=0.796 prev:omit=0.369/mass=0.809 rand:omit=0.936/mass=0.282
+L 5 true:omit=0.000/mass=0.799 1-A:omit=0.185/mass=0.812 2-M:omit=0.256/mass=0.853 2-A:omit=0.283/mass=0.832 prev:omit=0.536/mass=0.784 rand:omit=0.931/mass=0.441
+L 6 true:omit=0.000/mass=0.757 1-A:omit=0.256/mass=0.777 2-M:omit=0.302/mass=0.779 2-A:omit=0.328/mass=0.777 prev:omit=0.470/mass=0.742 rand:omit=0.933/mass=0.534
+L 7 true:omit=0.000/mass=0.837 1-A:omit=0.480/mass=0.832 2-M:omit=0.474/mass=0.832 2-A:omit=0.532/mass=0.831 prev:omit=0.792/mass=0.824 rand:omit=0.943/mass=0.804
+L 8 true:omit=0.000/mass=0.912 1-A:omit=0.338/mass=0.901 2-M:omit=0.343/mass=0.900 2-A:omit=0.416/mass=0.903 prev:omit=0.509/mass=0.901 rand:omit=0.939/mass=0.807
+L 9 true:omit=0.000/mass=0.871 1-A:omit=0.307/mass=0.861 2-M:omit=0.372/mass=0.858 2-A:omit=0.542/mass=0.825 prev:omit=0.611/mass=0.847 rand:omit=0.940/mass=0.746
+L10 true:omit=0.000/mass=0.931 1-A:omit=0.230/mass=0.927 2-M:omit=0.275/mass=0.926 2-A:omit=0.307/mass=0.920 prev:omit=0.376/mass=0.926 rand:omit=0.936/mass=0.811
+L11 true:omit=0.000/mass=0.950 1-A:omit=0.208/mass=0.947 2-M:omit=0.233/mass=0.951 2-A:omit=0.260/mass=0.944 prev:omit=0.442/mass=0.941 rand:omit=0.941/mass=0.818
+L12 true:omit=0.000/mass=0.876 1-A:omit=0.251/mass=0.867 2-M:omit=0.294/mass=0.876 2-A:omit=0.320/mass=0.864 prev:omit=0.624/mass=0.856 rand:omit=0.934/mass=0.729
+L13 true:omit=0.000/mass=0.860 1-A:omit=0.387/mass=0.844 2-M:omit=0.415/mass=0.838 2-A:omit=0.445/mass=0.837 prev:omit=0.646/mass=0.833 rand:omit=0.935/mass=0.718
+L14 true:omit=0.000/mass=0.950 1-A:omit=0.234/mass=0.948 2-M:omit=0.286/mass=0.950 2-A:omit=0.290/mass=0.949 prev:omit=0.389/mass=0.941 rand:omit=0.939/mass=0.775
+L15 true:omit=0.000/mass=0.882 1-A:omit=0.321/mass=0.874 2-M:omit=0.358/mass=0.876 2-A:omit=0.388/mass=0.850 prev:omit=0.476/mass=0.854 rand:omit=0.938/mass=0.701
+L16 true:omit=0.000/mass=0.861 1-A:omit=0.331/mass=0.851 2-M:omit=0.396/mass=0.845 2-A:omit=0.457/mass=0.841 prev:omit=0.526/mass=0.842 rand:omit=0.938/mass=0.687
+L17 true:omit=0.000/mass=0.851 1-A:omit=0.317/mass=0.842 2-M:omit=0.375/mass=0.844 2-A:omit=0.403/mass=0.842 prev:omit=0.451/mass=0.822 rand:omit=0.935/mass=0.441
+L18 true:omit=0.000/mass=0.929 1-A:omit=0.267/mass=0.921 2-M:omit=0.353/mass=0.911 2-A:omit=0.381/mass=0.900 prev:omit=0.394/mass=0.908 rand:omit=0.942/mass=0.532
+L19 true:omit=0.000/mass=0.888 1-A:omit=0.279/mass=0.879 2-M:omit=0.291/mass=0.882 2-A:omit=0.344/mass=0.873 prev:omit=0.531/mass=0.869 rand:omit=0.943/mass=0.467
+L20 true:omit=0.000/mass=0.906 1-A:omit=0.269/mass=0.906 2-M:omit=0.301/mass=0.904 2-A:omit=0.378/mass=0.896 prev:omit=0.487/mass=0.875 rand:omit=0.934/mass=0.400
+L21 true:omit=0.000/mass=0.935 1-A:omit=0.258/mass=0.935 2-M:omit=0.307/mass=0.937 2-A:omit=0.354/mass=0.929 prev:omit=0.462/mass=0.912 rand:omit=0.935/mass=0.494
+L22 true:omit=0.000/mass=0.882 1-A:omit=0.204/mass=0.875 2-M:omit=0.236/mass=0.878 2-A:omit=0.254/mass=0.876 prev:omit=0.567/mass=0.868 rand:omit=0.940/mass=0.451
+L23 true:omit=0.000/mass=0.972 1-A:omit=0.237/mass=0.972 2-M:omit=0.265/mass=0.973 2-A:omit=0.270/mass=0.972 prev:omit=0.360/mass=0.963 rand:omit=0.935/mass=0.469
+L24 true:omit=0.000/mass=0.921 1-A:omit=0.282/mass=0.923 2-M:omit=0.308/mass=0.928 2-A:omit=0.346/mass=0.924 prev:omit=0.442/mass=0.907 rand:omit=0.938/mass=0.306
+L25 true:omit=0.000/mass=0.973 1-A:omit=0.175/mass=0.974 2-M:omit=0.209/mass=0.974 2-A:omit=0.221/mass=0.973 prev:omit=0.366/mass=0.968 rand:omit=0.934/mass=0.325
+L26 true:omit=0.000/mass=0.944 1-A:omit=0.231/mass=0.942 2-M:omit=0.278/mass=0.945 2-A:omit=0.287/mass=0.948 prev:omit=0.440/mass=0.933 rand:omit=0.938/mass=0.245
+L27 true:omit=0.000/mass=0.920 1-A:omit=0.188/mass=0.921 2-M:omit=0.229/mass=0.919 2-A:omit=0.258/mass=0.918 prev:omit=0.457/mass=0.909 rand:omit=0.943/mass=0.264
+L28 true:omit=0.000/mass=0.969 1-A:omit=0.154/mass=0.970 2-M:omit=0.177/mass=0.970 2-A:omit=0.189/mass=0.970 prev:omit=0.340/mass=0.965 rand:omit=0.939/mass=0.366
+L29 true:omit=0.000/mass=0.933 1-A:omit=0.175/mass=0.934 2-M:omit=0.244/mass=0.939 2-A:omit=0.240/mass=0.934 prev:omit=0.502/mass=0.916 rand:omit=0.934/mass=0.246
+L30 true:omit=0.000/mass=0.976 1-A:omit=0.137/mass=0.975 2-M:omit=0.170/mass=0.976 2-A:omit=0.201/mass=0.975 prev:omit=0.377/mass=0.972 rand:omit=0.937/mass=0.297
+L31 true:omit=0.000/mass=0.964 1-A:omit=0.102/mass=0.963 2-M:omit=0.120/mass=0.963 2-A:omit=0.155/mass=0.964 prev:omit=0.358/mass=0.960 rand:omit=0.932/mass=0.272
+L32 true:omit=0.000/mass=0.956 1-A:omit=0.125/mass=0.955 2-M:omit=0.141/mass=0.956 2-A:omit=0.167/mass=0.955 prev:omit=0.404/mass=0.951 rand:omit=0.939/mass=0.289
+L33 true:omit=0.000/mass=0.899 1-A:omit=0.112/mass=0.900 2-M:omit=0.141/mass=0.900 2-A:omit=0.158/mass=0.899 prev:omit=0.445/mass=0.885 rand:omit=0.938/mass=0.245
+L34 true:omit=0.000/mass=0.917 1-A:omit=0.145/mass=0.916 2-M:omit=0.182/mass=0.914 2-A:omit=0.186/mass=0.914 prev:omit=0.404/mass=0.905 rand:omit=0.935/mass=0.424
+L35 true:omit=0.000/mass=0.897 1-A:omit=0.214/mass=0.897 2-M:omit=0.246/mass=0.895 2-A:omit=0.271/mass=0.895 prev:omit=0.397/mass=0.891 rand:omit=0.931/mass=0.783
+wrote runs/lookahead_qwen3_8b_code.json

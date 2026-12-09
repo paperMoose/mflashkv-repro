@@ -1,0 +1,35 @@
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 5604.03it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (311295 > 131072). Running this sequence through the model will result in indexing errors
+mlx-community/Meta-Llama-3.1-8B-Instruct-bf16 prose: 131072 tokens, 32 layers
+prefill 638s
+L 2 true:omit=0.000/mass=0.914 1-A:omit=0.812/mass=0.885 2-M:omit=0.949/mass=0.867 2-A:omit=0.863/mass=0.872 prev:omit=0.639/mass=0.901 rand:omit=0.983/mass=0.861
+L 3 true:omit=0.000/mass=0.929 1-A:omit=0.722/mass=0.905 2-M:omit=0.908/mass=0.884 2-A:omit=0.909/mass=0.884 prev:omit=0.413/mass=0.927 rand:omit=0.982/mass=0.876
+L 4 true:omit=0.000/mass=0.894 1-A:omit=0.343/mass=0.892 2-M:omit=0.652/mass=0.876 2-A:omit=0.652/mass=0.878 prev:omit=0.570/mass=0.885 rand:omit=0.987/mass=0.831
+L 5 true:omit=0.000/mass=0.895 1-A:omit=0.424/mass=0.880 2-M:omit=0.626/mass=0.870 2-A:omit=0.526/mass=0.875 prev:omit=0.451/mass=0.880 rand:omit=0.983/mass=0.801
+L 6 true:omit=0.000/mass=0.822 1-A:omit=0.383/mass=0.813 2-M:omit=0.635/mass=0.777 2-A:omit=0.563/mass=0.792 prev:omit=0.461/mass=0.813 rand:omit=0.984/mass=0.684
+L 7 true:omit=0.000/mass=0.760 1-A:omit=0.605/mass=0.656 2-M:omit=0.705/mass=0.555 2-A:omit=0.762/mass=0.504 prev:omit=0.394/mass=0.749 rand:omit=0.987/mass=0.438
+L 8 true:omit=0.000/mass=0.759 1-A:omit=0.496/mass=0.720 2-M:omit=0.561/mass=0.711 2-A:omit=0.655/mass=0.699 prev:omit=0.564/mass=0.732 rand:omit=0.980/mass=0.486
+L 9 true:omit=0.000/mass=0.739 1-A:omit=0.434/mass=0.718 2-M:omit=0.650/mass=0.680 2-A:omit=0.507/mass=0.712 prev:omit=0.411/mass=0.723 rand:omit=0.985/mass=0.431
+L10 true:omit=0.000/mass=0.820 1-A:omit=0.263/mass=0.818 2-M:omit=0.254/mass=0.813 2-A:omit=0.278/mass=0.814 prev:omit=0.308/mass=0.806 rand:omit=0.987/mass=0.603
+L11 true:omit=0.000/mass=0.773 1-A:omit=0.273/mass=0.750 2-M:omit=0.306/mass=0.752 2-A:omit=0.297/mass=0.759 prev:omit=0.285/mass=0.762 rand:omit=0.983/mass=0.426
+L12 true:omit=0.000/mass=0.842 1-A:omit=0.365/mass=0.596 2-M:omit=0.380/mass=0.596 2-A:omit=0.393/mass=0.591 prev:omit=0.244/mass=0.828 rand:omit=0.983/mass=0.434
+L13 true:omit=0.000/mass=0.817 1-A:omit=0.426/mass=0.797 2-M:omit=0.428/mass=0.799 2-A:omit=0.513/mass=0.778 prev:omit=0.327/mass=0.801 rand:omit=0.984/mass=0.423
+L14 true:omit=0.000/mass=0.827 1-A:omit=0.348/mass=0.814 2-M:omit=0.433/mass=0.807 2-A:omit=0.491/mass=0.822 prev:omit=0.465/mass=0.806 rand:omit=0.984/mass=0.525
+L15 true:omit=0.000/mass=0.767 1-A:omit=0.376/mass=0.755 2-M:omit=0.400/mass=0.746 2-A:omit=0.433/mass=0.750 prev:omit=0.452/mass=0.746 rand:omit=0.984/mass=0.520
+L16 true:omit=0.000/mass=0.856 1-A:omit=0.319/mass=0.849 2-M:omit=0.411/mass=0.838 2-A:omit=0.356/mass=0.843 prev:omit=0.311/mass=0.846 rand:omit=0.986/mass=0.459
+L17 true:omit=0.000/mass=0.782 1-A:omit=0.255/mass=0.767 2-M:omit=0.279/mass=0.764 2-A:omit=0.332/mass=0.764 prev:omit=0.342/mass=0.771 rand:omit=0.984/mass=0.368
+L18 true:omit=0.000/mass=0.882 1-A:omit=0.225/mass=0.879 2-M:omit=0.327/mass=0.873 2-A:omit=0.303/mass=0.873 prev:omit=0.347/mass=0.873 rand:omit=0.986/mass=0.538
+L19 true:omit=0.000/mass=0.816 1-A:omit=0.227/mass=0.814 2-M:omit=0.237/mass=0.813 2-A:omit=0.306/mass=0.812 prev:omit=0.403/mass=0.804 rand:omit=0.987/mass=0.611
+L20 true:omit=0.000/mass=0.861 1-A:omit=0.173/mass=0.860 2-M:omit=0.207/mass=0.860 2-A:omit=0.203/mass=0.861 prev:omit=0.416/mass=0.850 rand:omit=0.986/mass=0.559
+L21 true:omit=0.000/mass=0.843 1-A:omit=0.174/mass=0.840 2-M:omit=0.208/mass=0.840 2-A:omit=0.224/mass=0.837 prev:omit=0.416/mass=0.834 rand:omit=0.985/mass=0.610
+L22 true:omit=0.000/mass=0.861 1-A:omit=0.185/mass=0.860 2-M:omit=0.213/mass=0.858 2-A:omit=0.216/mass=0.858 prev:omit=0.475/mass=0.849 rand:omit=0.984/mass=0.571
+L23 true:omit=0.000/mass=0.896 1-A:omit=0.120/mass=0.896 2-M:omit=0.160/mass=0.896 2-A:omit=0.186/mass=0.896 prev:omit=0.414/mass=0.887 rand:omit=0.984/mass=0.601
+L24 true:omit=0.000/mass=0.885 1-A:omit=0.138/mass=0.878 2-M:omit=0.193/mass=0.879 2-A:omit=0.221/mass=0.862 prev:omit=0.493/mass=0.871 rand:omit=0.986/mass=0.569
+L25 true:omit=0.000/mass=0.864 1-A:omit=0.168/mass=0.855 2-M:omit=0.264/mass=0.838 2-A:omit=0.263/mass=0.834 prev:omit=0.470/mass=0.845 rand:omit=0.986/mass=0.476
+L26 true:omit=0.000/mass=0.850 1-A:omit=0.168/mass=0.847 2-M:omit=0.206/mass=0.846 2-A:omit=0.179/mass=0.848 prev:omit=0.425/mass=0.831 rand:omit=0.984/mass=0.425
+L27 true:omit=0.000/mass=0.833 1-A:omit=0.132/mass=0.830 2-M:omit=0.182/mass=0.828 2-A:omit=0.199/mass=0.821 prev:omit=0.496/mass=0.812 rand:omit=0.984/mass=0.411
+L28 true:omit=0.000/mass=0.812 1-A:omit=0.201/mass=0.797 2-M:omit=0.268/mass=0.795 2-A:omit=0.293/mass=0.778 prev:omit=0.483/mass=0.796 rand:omit=0.985/mass=0.478
+L29 true:omit=0.000/mass=0.840 1-A:omit=0.186/mass=0.828 2-M:omit=0.490/mass=0.745 2-A:omit=0.472/mass=0.742 prev:omit=0.514/mass=0.818 rand:omit=0.984/mass=0.451
+L30 true:omit=0.000/mass=0.711 1-A:omit=0.241/mass=0.682 2-M:omit=0.307/mass=0.671 2-A:omit=0.300/mass=0.671 prev:omit=0.596/mass=0.683 rand:omit=0.984/mass=0.463
+L31 true:omit=0.000/mass=0.688 1-A:omit=0.211/mass=0.682 2-M:omit=0.336/mass=0.673 2-A:omit=0.313/mass=0.674 prev:omit=0.282/mass=0.685 rand:omit=0.985/mass=0.615
+wrote runs/lookahead_llama31_8b_prose_128k.json

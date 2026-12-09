@@ -1,0 +1,23 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 4554.08it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (311981 > 131072). Running this sequence through the model will result in indexing errors
+[0] 255s gold=3336625 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y
+[1] 259s gold=1019173 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=n 2-A@32=n
+[2] 259s gold=8465677 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=n 2-M@32=Y 2-A@32=Y
+[3] 254s gold=9265385 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=n
+[4] 263s gold=1447897 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=n 1-A@32=Y 2-M@32=Y 2-A@32=n
+[5] 262s gold=9449618 true@128=n 1-A@128=n 2-M@128=n 2-A@128=n true@32=n 1-A@32=n 2-M@32=n 2-A@32=n
+[6] 252s gold=9532894 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y
+[7] 257s gold=4742960 true@128=n 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=n 1-A@32=n 2-M@32=Y 2-A@32=n
+[8] 254s gold=6468431 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=n 1-A@32=n 2-M@32=n 2-A@32=n
+[9] 255s gold=5608933 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=n 2-A@32=n
+[10] 250s gold=9296092 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y
+[11] 256s gold=2188881 true@128=n 1-A@128=n 2-M@128=n 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y
+[12] 259s gold=4708749 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y
+[13] 254s gold=4383761 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=n
+[14] 255s gold=4670403 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y
+[15] 250s gold=8729852 true@128=Y 1-A@128=Y 2-M@128=n 2-A@128=n true@32=n 1-A@32=n 2-M@32=n 2-A@32=n
+[16] 250s gold=2100935 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y
+[17] 247s gold=6918529 true@128=n 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=n
+[18] 255s gold=7577111 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y
+[19] 249s gold=8048294 true@128=Y 1-A@128=Y 2-M@128=Y 2-A@128=Y true@32=Y 1-A@32=Y 2-M@32=Y 2-A@32=Y
+accuracy {"true@128": 0.8, "1-A@128": 0.9, "2-M@128": 0.85, "2-A@128": 0.9, "true@32": 0.75, "1-A@32": 0.75, "2-M@32": 0.75, "2-A@32": 0.5}

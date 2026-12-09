@@ -1,0 +1,112 @@
+{
+ "meta": {
+  "model": "mlx-community/Qwen2.5-0.5B-Instruct-bf16",
+  "n_ctx": 4000,
+  "n_samples": 2,
+  "n_keys": 8,
+  "topks": [
+   32,
+   4
+  ],
+  "block": 16,
+  "sink_blocks": 1,
+  "local_blocks": 4,
+  "seed": 0,
+  "picker_kv": null
+ },
+ "accuracy": {
+  "dense": 1.0,
+  "true@32": 1.0,
+  "1-A@32": 1.0,
+  "2-M@32": 1.0,
+  "2-A@32": 0.5,
+  "true@4": 1.0,
+  "1-A@4": 0.5,
+  "2-M@4": 0.5,
+  "2-A@4": 0.5
+ },
+ "rows": [
+  {
+   "i": 0,
+   "gold": "3336625",
+   "n_tokens": 4000,
+   "dense": {
+    "text": "3336625",
+    "ok": true
+   },
+   "true@32": {
+    "text": "3336625",
+    "ok": true
+   },
+   "1-A@32": {
+    "text": "3336625",
+    "ok": true
+   },
+   "2-M@32": {
+    "text": "3336625",
+    "ok": true
+   },
+   "2-A@32": {
+    "text": "5728454",
+    "ok": false
+   },
+   "true@4": {
+    "text": "3336625",
+    "ok": true
+   },
+   "1-A@4": {
+    "text": "9",
+    "ok": false
+   },
+   "2-M@4": {
+    "text": "5728454",
+    "ok": false
+   },
+   "2-A@4": {
+    "text": "9",
+    "ok": false
+   }
+  },
+  {
+   "i": 1,
+   "gold": "1019173",
+   "n_tokens": 4000,
+   "dense": {
+    "text": "1019173",
+    "ok": true
+   },
+   "true@32": {
+    "text": "1019173",
+    "ok": true
+   },
+   "1-A@32": {
+    "text": "1019173",
+    "ok": true
+   },
+   "2-M@32": {
+    "text": "1019173",
+    "ok": true
+   },
+   "2-A@32": {
+    "text": "1019173",
+    "ok": true
+   },
+   "true@4": {
+    "text": "1019173",
+    "ok": true
+   },
+   "1-A@4": {
+    "text": "1019173",
+    "ok": true
+   },
+   "2-M@4": {
+    "text": "1019173",
+    "ok": true
+   },
+   "2-A@4": {
+    "text": "1019173",
+    "ok": true
+   }
+  }
+ ]
+}

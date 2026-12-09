@@ -1,0 +1,30 @@
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 3109.19it/s]
+mlx-community/Qwen2.5-7B-Instruct-bf16 code: 32768 tokens, 28 layers
+prefill 111s
+L 2 true:omit=0.000/mass=0.582 1-A:omit=0.271/mass=0.570 2-M:omit=0.324/mass=0.578 2-A:omit=0.539/mass=0.535 prev:omit=0.352/mass=0.578 rand:omit=0.937/mass=0.408
+L 3 true:omit=0.000/mass=0.749 1-A:omit=0.167/mass=0.745 2-M:omit=0.208/mass=0.749 2-A:omit=0.259/mass=0.736 prev:omit=0.424/mass=0.745 rand:omit=0.935/mass=0.589
+L 4 true:omit=0.000/mass=0.870 1-A:omit=0.379/mass=0.863 2-M:omit=0.404/mass=0.865 2-A:omit=0.482/mass=0.862 prev:omit=0.593/mass=0.848 rand:omit=0.938/mass=0.765
+L 5 true:omit=0.000/mass=0.856 1-A:omit=0.225/mass=0.852 2-M:omit=0.271/mass=0.852 2-A:omit=0.397/mass=0.842 prev:omit=0.435/mass=0.846 rand:omit=0.935/mass=0.708
+L 6 true:omit=0.000/mass=0.869 1-A:omit=0.159/mass=0.872 2-M:omit=0.196/mass=0.875 2-A:omit=0.203/mass=0.869 prev:omit=0.287/mass=0.865 rand:omit=0.936/mass=0.772
+L 7 true:omit=0.000/mass=0.896 1-A:omit=0.367/mass=0.876 2-M:omit=0.316/mass=0.882 2-A:omit=0.381/mass=0.878 prev:omit=0.191/mass=0.893 rand:omit=0.940/mass=0.730
+L 8 true:omit=0.000/mass=0.933 1-A:omit=0.208/mass=0.932 2-M:omit=0.241/mass=0.931 2-A:omit=0.369/mass=0.917 prev:omit=0.324/mass=0.922 rand:omit=0.939/mass=0.766
+L 9 true:omit=0.000/mass=0.925 1-A:omit=0.216/mass=0.916 2-M:omit=0.228/mass=0.918 2-A:omit=0.253/mass=0.919 prev:omit=0.253/mass=0.920 rand:omit=0.939/mass=0.699
+L10 true:omit=0.000/mass=0.963 1-A:omit=0.158/mass=0.961 2-M:omit=0.187/mass=0.961 2-A:omit=0.262/mass=0.957 prev:omit=0.219/mass=0.961 rand:omit=0.941/mass=0.855
+L11 true:omit=0.000/mass=0.946 1-A:omit=0.224/mass=0.943 2-M:omit=0.250/mass=0.944 2-A:omit=0.280/mass=0.941 prev:omit=0.321/mass=0.940 rand:omit=0.937/mass=0.795
+L12 true:omit=0.000/mass=0.898 1-A:omit=0.167/mass=0.894 2-M:omit=0.181/mass=0.891 2-A:omit=0.196/mass=0.892 prev:omit=0.355/mass=0.891 rand:omit=0.935/mass=0.677
+L13 true:omit=0.000/mass=0.962 1-A:omit=0.211/mass=0.958 2-M:omit=0.271/mass=0.958 2-A:omit=0.284/mass=0.957 prev:omit=0.308/mass=0.956 rand:omit=0.935/mass=0.692
+L14 true:omit=0.000/mass=0.933 1-A:omit=0.313/mass=0.936 2-M:omit=0.360/mass=0.937 2-A:omit=0.348/mass=0.935 prev:omit=0.439/mass=0.919 rand:omit=0.937/mass=0.560
+L15 true:omit=0.000/mass=0.948 1-A:omit=0.193/mass=0.945 2-M:omit=0.203/mass=0.950 2-A:omit=0.212/mass=0.950 prev:omit=0.269/mass=0.944 rand:omit=0.932/mass=0.657
+L16 true:omit=0.000/mass=0.957 1-A:omit=0.192/mass=0.956 2-M:omit=0.261/mass=0.955 2-A:omit=0.313/mass=0.949 prev:omit=0.290/mass=0.950 rand:omit=0.941/mass=0.558
+L17 true:omit=0.000/mass=0.930 1-A:omit=0.208/mass=0.930 2-M:omit=0.263/mass=0.932 2-A:omit=0.260/mass=0.928 prev:omit=0.328/mass=0.924 rand:omit=0.937/mass=0.573
+L18 true:omit=0.000/mass=0.918 1-A:omit=0.023/mass=0.917 2-M:omit=0.029/mass=0.918 2-A:omit=0.030/mass=0.914 prev:omit=0.167/mass=0.914 rand:omit=0.938/mass=0.680
+L19 true:omit=0.000/mass=0.931 1-A:omit=0.282/mass=0.924 2-M:omit=0.301/mass=0.925 2-A:omit=0.326/mass=0.923 prev:omit=0.322/mass=0.923 rand:omit=0.941/mass=0.540
+L20 true:omit=0.000/mass=0.929 1-A:omit=0.267/mass=0.927 2-M:omit=0.307/mass=0.932 2-A:omit=0.365/mass=0.924 prev:omit=0.415/mass=0.918 rand:omit=0.932/mass=0.593
+L21 true:omit=0.000/mass=0.950 1-A:omit=0.236/mass=0.948 2-M:omit=0.275/mass=0.948 2-A:omit=0.273/mass=0.948 prev:omit=0.359/mass=0.942 rand:omit=0.938/mass=0.746
+L22 true:omit=0.000/mass=0.895 1-A:omit=0.207/mass=0.891 2-M:omit=0.283/mass=0.891 2-A:omit=0.318/mass=0.885 prev:omit=0.450/mass=0.875 rand:omit=0.937/mass=0.651
+L23 true:omit=0.000/mass=0.929 1-A:omit=0.218/mass=0.931 2-M:omit=0.259/mass=0.931 2-A:omit=0.262/mass=0.930 prev:omit=0.412/mass=0.918 rand:omit=0.931/mass=0.749
+L24 true:omit=0.000/mass=0.879 1-A:omit=0.203/mass=0.874 2-M:omit=0.232/mass=0.876 2-A:omit=0.264/mass=0.873 prev:omit=0.492/mass=0.864 rand:omit=0.936/mass=0.736
+L25 true:omit=0.000/mass=0.854 1-A:omit=0.155/mass=0.856 2-M:omit=0.207/mass=0.855 2-A:omit=0.217/mass=0.852 prev:omit=0.425/mass=0.842 rand:omit=0.935/mass=0.707
+L26 true:omit=0.000/mass=0.859 1-A:omit=0.189/mass=0.858 2-M:omit=0.235/mass=0.857 2-A:omit=0.247/mass=0.858 prev:omit=0.424/mass=0.832 rand:omit=0.933/mass=0.578
+L27 true:omit=0.000/mass=0.818 1-A:omit=0.217/mass=0.816 2-M:omit=0.208/mass=0.814 2-A:omit=0.250/mass=0.815 prev:omit=0.258/mass=0.814 rand:omit=0.939/mass=0.518
+wrote runs/lookahead_qwen25_7b_code.json

@@ -1,0 +1,13 @@
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 3132.42it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (311981 > 131072). Running this sequence through the model will result in indexing errors
+[0] 134s gold=6088743 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[1] 130s gold=2656973 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[2] 131s gold=9746862 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[3] 133s gold=4205573 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[4] 136s gold=6582627 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[5] 138s gold=8994863 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[6] 148s gold=5624373 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[7] 147s gold=9161179 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[8] 141s gold=3455487 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[9] 138s gold=3078615 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
+[10] 165s gold=6876957 dense=Y true=Y 1-A=Y 2-M=Y 2-A=Y
