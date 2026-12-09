@@ -10,7 +10,7 @@ the Top-k 16-token blocks chosen by one of:
   true  : layer l's own query (layer-local oracle selection)
   1-A / 2-M / 2-A : layer l's indexer fed an earlier residual (see lookahead.py)
 
-Layers 0 and 1 stay dense, as in the paper.
+Layers 0 and 1 stay dense (the paper has them index from their own inputs instead).
 """
 
 import argparse

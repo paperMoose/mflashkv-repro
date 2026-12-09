@@ -9,16 +9,17 @@ MFlashKV streams KV blocks from SSD. Before it can compute layer ℓ's attention
 
 Read that next to Tables 4 and 5, which fill in the rest of the picture:
 
-- The Fig 5 / Table 4 numbers come from an "unadapted early 32K pre-training checkpoint". That's why the baseline is only 81.8%.
-- On later long-context checkpoints (Table 5), switching on 2-M lookahead without retraining ("Initial") moved RULER MK from 100.0 to 100.0 at 32K, and from 98.0 to 97.6 at 128K. Continued training recovered it to 99.8.
-- The large training-free loss comes from combining lookahead with 4x index compression: 81.8 → 32.8 on the early checkpoint. That combination, plus the compression itself, is what motivates staged continued training.
+- The Fig 5 / Table 4 numbers come from an "unadapted early 32K pre-training checkpoint" (Table 4 caption). The paper doesn't say why the baseline is 81.8%, but it is well below the 100.0 of later checkpoints.
+- On later long-context checkpoints in mid-training (Table 5), switching on 2-M lookahead without retraining ("Initial") moved RULER MK from 98.0 to 97.6 at 128K, and continued training recovered it to 99.8. At 32K it stayed at 100.0, but that's at the ceiling, so it shows little.
+- The largest training-free loss in Table 4 comes from combining lookahead with 4x index compression (pooling index keys along the sequence): 81.8 → 32.8 on the early checkpoint.
+- The paper motivates training from both. Observation 3 already concludes, about lookahead alone: "This calls for training the model so that its early selection becomes its final selection." The compounded loss motivates staged continued training.
 
-So the paper's own position is roughly this: lookahead alone costs a little on a mature model and more on an immature one, and stacking it with compression costs a lot. This repo checks the training-free lookahead part on small open models. (An earlier draft of this file compared against Fig 5 alone and claimed the paper's conclusion did not reproduce. That was a misreading; this version corrects it.)
+Reading the tables together: in the paper's own numbers, lookahead alone costs about 11 points on the early checkpoint and about half a point on a later one, and stacking it with compression costs much more. This repo checks the training-free lookahead part on small open models. (An earlier draft of this file compared against Fig 5 alone and claimed the paper's conclusion did not reproduce. That was a misreading; this version corrects it.)
 
 ## Setup
 
 - Models: Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Qwen3-8B, all bf16, run in MLX on an M3 Max.
-- Context: 32K tokens (plus one 128K run on Llama, Result 4). Blocks of 16 tokens, top-128 blocks, plus one pinned sink block and 4 local tail blocks (the paper's settings).
+- Context: 32K tokens (plus one 128K run on Llama, Result 4). Blocks of 16 tokens, top-128 blocks, plus one pinned sink block and 4 local tail blocks. Block size 16 and k=128 are the paper's settings. The paper pins "sink and local blocks" but doesn't give counts, so 1 and 4 are my choice.
 - Block score: max over heads and tokens of q·k, using all of the layer's attention heads as the picker. None of these models has a dedicated indexer.
 - Lookahead query: layer ℓ's own `input_layernorm` + `q_proj` (+ `q_norm` on Qwen3) + RoPE, applied to an earlier residual. Keys are layer ℓ's real cached keys.
   - `true`: the layer's own input (oracle)
@@ -27,12 +28,12 @@ So the paper's own position is roughly this: lookahead alone costs a little on a
   - `2-A`: layer ℓ−2's pre-attention residual
   - `prev`: the previous decode step's true selection
   - `rand`: random blocks
-- Layers 0–1 always run dense.
+- Layers 0–1 always run dense. (The paper has layers 0–1 index from their own inputs, which is not the same thing.)
 - Sanity check: recomputed true attention matches the model's attention output (relative error < 0.05) at every layer.
 
-## Result 1: lookahead misses about as many blocks as the paper says
+## Result 1: lookahead misses at least as many blocks as the paper reports
 
-`lookahead.py`, 64 query positions at the end of a 32K context. Omission is relative to the true top-128. Output error is the relative L2 error of the sparse attention output vs full attention, so `true` has nonzero error as well.
+`lookahead.py`, 64 consecutive query positions at the end of one 32K document per corpus, so each cell is a single document. Omission is relative to the true top-128. Output error is the relative L2 error of the sparse attention output vs full attention, so `true` has nonzero error as well.
 
 | Model / corpus | 2-M omission median | 2-M worst layer | 2-A worst layer | out_err true | out_err 2-M | out_err rand |
 |---|---|---|---|---|---|---|
@@ -46,9 +47,9 @@ So the paper's own position is roughly this: lookahead alone costs a little on a
 
 Full tables, including 1-A and prev: `uv run python summarize.py runs/lookahead_*.json`.
 
-The omission side of the paper's measurement reproduces. Open models miss 1.4–2x more blocks than MiniMax-M4 does, and their worst layers miss as much as the paper's or more. The ordering 1-A < 2-M < 2-A < prev also matches.
+The omission side of the paper's measurement reproduces. Open models miss 1.4–2x more blocks than MiniMax-M4 does, and their worst layers miss as much as the paper's or more. The paper's ordering 1-A < 2-M < 2-A also holds. (`prev` is this repo's addition; the paper has no such variant.)
 
-But the missed blocks carry almost no attention. With 2-M, attention mass captured drops by only 0.1–0.3 points, and output error stays within 0.7 points of the oracle. Random selection, by contrast, quadruples the error. Most of what lookahead misses are near-ties at the edge of the top 128.
+But the missed blocks carry almost no attention. With 2-M, attention mass captured drops by only 0.1–0.3 points, and output error stays within 0.7 points of the oracle. Random selection, by contrast, raises the error 2–6x. The small mass loss suggests the missed blocks are mostly near-ties at the edge of the top 128. Ranks weren't measured directly.
 
 ## Result 2: at 32K and the paper's budget, retrieval doesn't care
 
@@ -62,6 +63,7 @@ But the missed blocks carry almost no attention. With 2-M, attention mass captur
 | 128 | 2-M | 100 | 100 | 100 |
 | 128 | 2-A | 100 | 100 | 95 |
 | 32 | true | 100 | 100 | 95 |
+| 32 | 1-A | 100 | 100 | 90 |
 | 32 | 2-M | 100 | 100 | 95 |
 | 32 | 2-A | 100 | 100 | 90 |
 | 8 | true | 95 | 95 | 90 |
@@ -69,7 +71,7 @@ But the missed blocks carry almost no attention. With 2-M, attention mass captur
 | 8 | 2-M | 70 | 100 | 85 |
 | 8 | 2-A | 75 | 95 | 60 |
 
-At 128 blocks, no model shows any lookahead penalty. A penalty shows up only at 8 blocks, and only on the two Qwen models. Llama passes even at 8 blocks, so this task is too easy for Llama to separate the methods. Its rows are uninformative rather than evidence that lookahead is safe.
+At 128 blocks, no model shows any lookahead penalty. A penalty shows up only at 8 blocks, and only on the two Qwen models. Even there it is not significant on its own (paired McNemar, true vs each lookahead variant, p = 0.06–1.0; none below 0.05). Llama scores 95–100 for every method at 8 blocks, so this task is too easy at 32K for Llama to separate the methods. Its rows are uninformative rather than evidence that lookahead is safe.
 
 ## Result 3: a small picker hurts, but not because of lookahead
 
@@ -88,7 +90,7 @@ A real indexer is much smaller than a model's full set of attention heads. The p
 
 (Files are named `*_picker_kv1.json`, meaning one KV head, index 0.)
 
-A small picker costs accuracy even when it uses the correct query: true@128 falls to 80% on both Qwen models. Lookahead on top of that costs nothing at 128 blocks. The lookahead rows are equal to or above `true`, which is within noise for n=20. At 32 blocks, 2-M again matches `true`, and only 2-A on Qwen3 falls clearly below it.
+A small picker costs accuracy even when it uses the correct query: true@128 falls to 80% on both Qwen models. Lookahead on top of that costs nothing at 128 blocks. The lookahead rows are equal to or above `true`, which is within noise for n=20. At 32 blocks, 2-M matches `true` on Llama and Qwen3 and is 30 vs 40 on Qwen2.5. 2-A on Qwen3 is the largest gap (50 vs 75), but it's not significant at n=20 (p = 0.06).
 
 ## Result 4: at 128K, the cost of lookahead grows as the budget shrinks
 
@@ -105,31 +107,32 @@ Llama-3.1-8B (natively 128K), full-head picker, prose only.
 | prev | 42.1% | 63.9% | −1.3 pt | .283 |
 | rand | 98.4% | 98.7% | −30.2 pt | .749 |
 
-Compared with 32K on the same model and corpus, the 2-M output-error gap over `true` grows from +0.7 to +4.7 points, and the captured-mass gap grows from −0.2 to −1.8 points. At 128K, 2-M is also worse than simply reusing the previous step's selection (`prev`), which was not true at 32K.
+Compared with 32K on the same model and corpus, the 2-M output-error gap over `true` grows from +0.7 to +4.7 points, and the captured-mass gap grows from −0.2 to −1.8 points. At 128K, 2-M also has more output error and less captured mass than simply reusing the previous step's selection (`prev`), though it still omits fewer blocks (33% vs 42%). At 32K, 2-M beat `prev` on all three.
 
 **Needle retrieval, ~128K tokens, 20 samples** (`runs/needle_llama31_8b_128k.json`), in % correct:
 
 | Budget (share of history) | true | 1-A | 2-M | 2-A |
 |---|---|---|---|---|
 | dense | 100 | | | |
-| 512 (6.4%, the share 128 blocks covers at 32K) | 95 | 100 | 95 | 90 |
+| 512 (6.4%) | 95 | 100 | 95 | 90 |
 | 128 (1.6%, the paper's budget) | 90 | 85 | 85 | 75 |
 | 32 (0.4%) | **75** | **40** | **40** | **30** |
 
-At 32K, Llama passed every method at every budget down to 8 blocks. At 128K:
+At 32K, Llama scored 95–100 for every method at every budget down to 8 blocks. At 128K:
 
 - At 512 blocks there is no lookahead penalty.
-- At the paper's 128-block budget, 2-M is one sample behind `true`. That's within noise, and consistent with the paper's mature-checkpoint result (98.0 → 97.6 at 128K).
-- At 32 blocks, lookahead loses 35–45 points against `true` (75% vs 30–40%). That gap is well outside n=20 noise.
+- At the paper's 128-block budget, 2-M is one sample behind `true`. That's within noise, and consistent with the paper's later-checkpoint result (98.0 → 97.6 at 128K).
+- At 32 blocks, lookahead loses 35–45 points against `true` (75% vs 30–40%). That gap is significant: paired McNemar, true vs 2-M, 7 discordant pairs all favoring `true`, p = 0.016.
 
 ## What this means
 
-1. **The paper's omission numbers are real and general.** Training-free lookahead misses a fifth to a third of the true top-128 blocks on three open model families at 32K, and a third at 128K. Some layers miss almost everything.
-2. **At the paper's budget, lookahead alone costs little.** At 32K the missed blocks are low-mass near-ties, and needle accuracy matches `true` on all three models. At 128K, 2-M trails `true` by one sample. This agrees with the paper's own mature-checkpoint result (Table 5), not with Fig 5's early checkpoint.
-3. **The cost of lookahead scales with how tight the budget is relative to the history.** At a fixed 128K context, the gap goes from none (512 blocks) to small (128) to large (32). At 32K, a gap appears only at 8 blocks, and only on the Qwen models.
-4. **Picker quality matters at least as much as timing.** Shrinking the picker to one KV group hurt even with the correct query. That's consistent with the paper's finding that index compression, not lookahead, causes most of the training-free loss.
+1. **The paper's omission numbers reproduce.** Training-free lookahead misses a fifth to a third of the true top-128 blocks on three open model families at 32K, and a third at 128K. Some layers miss almost everything. (Each of these is one document per corpus.)
+2. **At the paper's budget, lookahead alone costs little.** At 32K the missed blocks are low-mass near-ties, and needle accuracy matches `true` on all three models. At 128K, 2-M trails `true` by one sample. This agrees with the paper's later-checkpoint result (Table 5) more than with Fig 5's early checkpoint.
+3. **At 128K, the cost of lookahead grows as the budget shrinks.** At a fixed 128K context on Llama, the gap goes from none (512 blocks) to small (128) to large (32, p = 0.016).
+4. **It's not just the budget's share of the history.** Llama at the same share gives opposite results. At 0.4%, 32K with 8 blocks scores 95–100 for every method, while 128K with 32 blocks scores 75 vs 30–40. At 1.6%, 32K with 32 blocks scores 100 everywhere, while 128K with 128 blocks scores 90 vs 75–85. Longer context hurts lookahead beyond what the share explains, perhaps through more candidate blocks or more distractors. This repo can't say which.
+5. **A smaller picker hurts even with the correct query.** Scoring with one KV group's heads cut `true`@128 to 80% on both Qwen models. This drops query heads. It is not the paper's index compression (pooling keys along the sequence), which this repo doesn't test.
 
-What this repo adds to the paper: lookahead's cost is not a fixed property. It depends on the slack in the budget. Systems that serve long contexts with a fixed top-k move toward the regime where training-free lookahead breaks, which supports adapting the model rather than relying on corrective reads alone.
+What this repo adds to the paper: lookahead's cost is not a fixed property. On Llama it grows with context length and with a tighter budget. Long-context serving with a fixed top-k moves toward the regime where training-free lookahead breaks, which is consistent with the paper's choice to adapt the model.
 
 What it can't separate: whether MiniMax-M4's early-checkpoint drop at 32K (Fig 5) comes from model immaturity, from the compact trained indexer, from sparse training, or from RULER being harder than this needle test.
 
@@ -142,8 +145,8 @@ What it can't separate: whether MiniMax-M4's early-checkpoint drop at 32K (Fig 5
 - **Homemade task**, not RULER.
 - **Not end to end.** There is no SSD, no cache, and no timing measurement. This tests selection quality only.
 - **The needle design changed twice after seeing results.** Both changes are disclosed here, and the superseded logs are kept in `runs/`:
-  1. The first version prefilled the question densely, with 4 keys. Every mode scored 10/10 (`needle_qwen25_7b_densequestion_partial.log`). A dense question can attend to the needle directly, so sparse selection was never really tested. The fix was to prefill only the haystack, decode the question sparsely, and use 8 keys.
+  1. The first version prefilled the question densely, with 4 keys. Every mode passed all 11 samples (`needle_qwen25_7b_densequestion_partial.log`; this log has no metadata, so the 4-key setting is recorded only here). A dense question can attend to the needle directly, so sparse selection was never really tested. The fix was to prefill only the haystack, decode the question sparsely, and use 8 keys.
   2. A k=128-only run (`needle_qwen25_7b_k128_partial.log`, 4/4 everywhere) showed a ceiling, so a budget sweep (128/32/8) was added.
 
   The small-picker test was added after the main results to address the obvious objection that full heads make the picker unrealistically forgiving.
-- **Decode check.** fp32 manual decode vs the model's own bf16 forward pass, teacher-forced: 20/20 top-1 agreement, max probability difference 0.029.
+- **Decode check.** fp32 manual decode vs the model's own bf16 forward pass, teacher-forced: 20/20 top-1 agreement, max probability difference 0.029. This was run interactively and isn't saved in the repo.
